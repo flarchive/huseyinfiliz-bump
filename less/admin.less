@@ -1,0 +1,902 @@
+// Bump Admin Panel Styles
+// Follows the Rewind and Pick'em Flarum 2.1 admin design: native ExtensionPage
+// segmented pill tabs and bordered SettingsSection cards.
+
+@bump-admin-radius: 8px;
+@bump-admin-radius-sm: 6px;
+@bump-admin-transition: 180ms;
+
+@bump-info-color: #3b82f6;
+@bump-warning-color: #f59e0b;
+@bump-danger-color: #ef4444;
+
+.bump-icon-container(@size; @bg-color; @text-color) {
+  width: @size;
+  height: @size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: @bg-color;
+  border-radius: @bump-admin-radius-sm;
+  color: @text-color;
+  flex-shrink: 0;
+}
+
+.huseyinfiliz-bump-Page {
+  .BumpStats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  .StatsCard {
+    background: var(--body-bg);
+    border: 1px solid var(--control-bg);
+    border-radius: @bump-admin-radius;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color @bump-admin-transition ease, box-shadow @bump-admin-transition ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 0;
+      width: 3px;
+    }
+
+    &:hover {
+      border-color: var(--control-bg-shaded);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &-icon {
+      font-size: 18px;
+      .bump-icon-container(42px; transparent; inherit);
+    }
+
+    &-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &-value {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    &-status {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    &-label {
+      font-size: 11px;
+      color: var(--muted-color);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .bump-card-variant(@accent-color) {
+      &::before {
+        background: @accent-color;
+      }
+
+      .StatsCard-icon {
+        background: fade(@accent-color, 12%);
+        color: @accent-color;
+      }
+
+      .StatsCard-value,
+      .StatsCard-status {
+        color: @accent-color;
+      }
+    }
+
+    &--total {
+      .bump-card-variant(@primary-color);
+    }
+
+    &--today {
+      .bump-card-variant(@bump-info-color);
+    }
+
+    &--week {
+      .bump-card-variant(@bump-warning-color);
+    }
+
+    &--last {
+      .bump-card-variant(@bump-info-color);
+    }
+  }
+
+  // Native Flarum 2.1 ExtensionPage segmented pill tabs
+  .ExtensionPage-tabs {
+    .Tabs-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: @bump-admin-radius;
+      background: var(--control-bg);
+      overflow-x: visible;
+
+      > .Button.Tabs-tab {
+        border: 0;
+        border-bottom: 0;
+        border-radius: @bump-admin-radius-sm;
+        padding: 8px 16px;
+        background: transparent;
+        color: var(--muted-color);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: none;
+        transition: background 150ms ease, color 150ms ease;
+
+        &:hover {
+          color: var(--text-color);
+          background: var(--body-bg);
+        }
+
+        &[active] {
+          color: var(--primary-color);
+          --button-color: var(--primary-color);
+          --link-color: var(--primary-color);
+          background: var(--body-bg);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+          font-weight: 700;
+        }
+      }
+    }
+
+    .Tabs-divider {
+      display: none;
+    }
+
+    .Tabs-content {
+      padding-top: 0;
+    }
+
+    .ExtensionPage-permissions {
+      padding: 24px;
+      border: 1px solid var(--control-bg);
+      border-radius: @bump-admin-radius;
+      background: var(--body-bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  // Bordered SettingsSection cards
+  .ExtensionPage-settings {
+    padding: 0 0 16px;
+
+    .AdminPage-settingsForm--sectioned > .Form-body,
+    .BumpSettings-sections {
+      --gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      > .SettingsSection,
+      > .SettingsSection:first-child {
+        width: 100%;
+        max-width: none;
+        --settings-section-body-max-width: none;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--control-bg);
+        border-radius: @bump-admin-radius;
+        background: var(--body-bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      > .Form-controls {
+        position: static;
+        border-top: 0;
+        padding: 4px 0 0;
+        margin-top: 0;
+        background: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-self: flex-start;
+      }
+    }
+
+    .SettingsSection {
+      &-header {
+        max-width: none;
+      }
+
+      &-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      &-icon {
+        color: var(--primary-color);
+      }
+
+      &-body {
+        max-width: none;
+
+        .Form-group {
+          margin-bottom: 0;
+        }
+
+        input[type='number'] {
+          max-width: 180px;
+        }
+
+        .helpText {
+          word-break: break-word;
+        }
+      }
+    }
+  }
+
+  // Group Overrides tab
+  .GroupOverrides-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: fade(@bump-info-color, 8%);
+    border: 1px solid fade(@bump-info-color, 25%);
+    border-inline-start: 4px solid @bump-info-color;
+    border-radius: @bump-admin-radius-sm;
+  }
+
+  .GroupOverrides-introIcon {
+    color: @bump-info-color;
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .GroupOverrides-introBody {
+    min-width: 0;
+
+    p {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--text-color);
+      line-height: 1.5;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .helpText {
+      margin: 0;
+      color: var(--muted-color);
+    }
+  }
+
+  .GroupOverrides-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .GroupOverrides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .GroupOverrideCard {
+    background: var(--body-bg);
+    border: 1px solid var(--control-bg);
+    border-radius: @bump-admin-radius;
+    overflow: hidden;
+    position: relative;
+    transition: border-color @bump-admin-transition ease, box-shadow @bump-admin-transition ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 0;
+      width: 3px;
+      background: var(--primary-color);
+    }
+
+    &:hover {
+      border-color: var(--control-bg-shaded);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--control-bg);
+      border-bottom: 1px solid var(--control-bg);
+      gap: 12px;
+
+      @media (max-width: 640px) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+      }
+    }
+
+    &-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-color);
+
+      .icon {
+        .bump-icon-container(32px; fade(@primary-color, 12%); var(--primary-color));
+        font-size: 14px;
+      }
+    }
+
+    &-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .Button--text.Button--danger:hover {
+        background: fade(@bump-danger-color, 12%);
+        color: @bump-danger-color;
+      }
+    }
+
+    &-content {
+      padding: 18px 20px;
+      display: grid;
+      gap: 16px;
+
+      @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      @media (max-width: 767px) {
+        padding: 16px;
+      }
+    }
+
+    &-section {
+      border: 1px solid var(--control-bg);
+      border-radius: @bump-admin-radius-sm;
+      padding: 14px;
+
+      h4 {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-color);
+        margin: 0 0 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--control-bg);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+
+        .icon {
+          font-size: 13px;
+          color: var(--primary-color);
+        }
+      }
+    }
+
+    &-settings {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  .GroupOverrideSetting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--control-bg);
+    border-radius: @bump-admin-radius-sm;
+    gap: 12px;
+
+    &-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-color);
+      min-width: 0;
+    }
+
+    &-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+
+      &--custom {
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+    }
+
+    &-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: var(--body-bg);
+      color: var(--muted-color);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+      font-style: italic;
+    }
+  }
+
+  // Recent bumps tab
+  .BumpSettings-loading {
+    padding: 24px 0;
+    text-align: center;
+
+    .helpText {
+      margin-top: 12px;
+    }
+  }
+
+  .BumpSettings-emptyState {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+    border: 1px dashed var(--control-bg);
+    border-radius: @bump-admin-radius-sm;
+    background: var(--control-bg);
+    color: var(--muted-color);
+    min-width: 0;
+  }
+
+  .BumpSettings-emptyStateIcon {
+    color: var(--primary-color);
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .BumpSettings-emptyStateBody {
+    min-width: 0;
+
+    strong {
+      display: block;
+      color: var(--text-color);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .helpText {
+      margin: 0;
+    }
+  }
+
+  .RecentBumps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .BumpCard {
+    background: var(--body-bg);
+    border: 1px solid var(--control-bg);
+    border-radius: @bump-admin-radius;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color @bump-admin-transition ease, box-shadow @bump-admin-transition ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 0;
+      width: 3px;
+    }
+
+    &--manual::before {
+      background: var(--primary-color);
+    }
+
+    &:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    &-discussion {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+
+      .icon {
+        color: var(--muted-color);
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      a {
+        color: var(--text-color);
+        text-decoration: none;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:hover {
+          color: var(--primary-color);
+          text-decoration: underline;
+        }
+
+        strong {
+          font-weight: 600;
+          font-size: 14px;
+        }
+      }
+    }
+
+    &-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    &-typeBadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+
+      &--manual {
+        background: fade(@primary-color, 12%);
+        color: var(--primary-color);
+      }
+    }
+
+    &-dateBadge {
+      font-size: 12px;
+      color: var(--muted-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      background: var(--control-bg);
+      border-radius: 12px;
+    }
+
+    &-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--control-bg);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    &-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted-color);
+
+      span {
+        font-weight: 500;
+      }
+    }
+
+    &-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: fade(@primary-color, 10%);
+      color: var(--primary-color);
+      border-radius: @bump-admin-radius-sm;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        background: fade(@primary-color, 18%);
+      }
+    }
+  }
+
+  @media @phone {
+    .ExtensionPage-tabs {
+      .Tabs-nav {
+        display: flex;
+        width: 100%;
+
+        > .Button.Tabs-tab {
+          flex: 1 1 auto;
+          justify-content: center;
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+      }
+
+      .ExtensionPage-permissions {
+        padding: 16px;
+      }
+    }
+
+    .ExtensionPage-settings {
+      .AdminPage-settingsForm--sectioned > .Form-body,
+      .BumpSettings-sections {
+        > .SettingsSection,
+        > .SettingsSection:first-child {
+          padding: 16px;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// Modal Styles (Outside .huseyinfiliz-bump-Page scope)
+// ============================================
+
+.GroupOverrideModal {
+  &-section {
+    padding: 16px;
+    border: 1px solid var(--control-bg);
+    border-radius: @bump-admin-radius;
+    background: var(--body-bg);
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--control-bg);
+      font-size: 15px;
+      font-weight: 700;
+
+      .icon {
+        color: var(--primary-color);
+      }
+    }
+
+    .Form-group:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .GroupOverride-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .GroupOverride-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  input.FormControl.GroupOverride-input {
+    max-width: 150px;
+    margin-inline-start: 4px;
+  }
+
+  .Form-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+}
+
+.SelectGroupsModal {
+  .SelectGroups-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--control-bg);
+    border-radius: @bump-admin-radius-sm;
+    margin-bottom: 16px;
+    background: var(--body-bg);
+  }
+
+  .SelectGroups-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-radius: @bump-admin-radius-sm;
+    transition: background @bump-admin-transition ease, border-color @bump-admin-transition ease;
+    border: 1px solid transparent;
+    margin-bottom: 4px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover {
+      background: fade(@primary-color, 8%);
+      border-color: fade(@primary-color, 20%);
+    }
+
+    &.is-selected {
+      background: fade(@primary-color, 12%);
+      border-color: fade(@primary-color, 30%);
+    }
+
+    input[type='checkbox'] {
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--primary-color);
+    }
+
+    &-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    &-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    &-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-color);
+      flex: 1;
+    }
+
+    &-hidden {
+      margin-inline-start: 8px;
+    }
+
+    &-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: var(--primary-color);
+      font-size: 14px;
+      margin-inline-start: auto;
+    }
+  }
+
+  .SelectGroups-empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--muted-color);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .Form-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+}
+
+// Selected group badges UI (used in BumpTab and AbsorberTab)
+.SelectGroups-container {
+  margin-bottom: 10px;
+}
+
+.SelectGroups-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid var(--control-bg);
+  border-radius: @bump-admin-radius-sm;
+  background: var(--control-bg);
+  margin-bottom: 8px;
+
+  .SelectGroups-badge {
+    --size: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 16px;
+    color: #fff;
+  }
+
+  .SelectGroups-badge-remove {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+    margin-inline-start: 2px;
+    opacity: 0.8;
+    transition: opacity @bump-admin-transition ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.SelectGroups-empty {
+  color: var(--muted-color);
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+  padding: 4px;
+}
